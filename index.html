@@ -167,8 +167,6 @@ h1 .l2 { display: block; color: var(--tomato); }
 .tag span { display: block; margin-top: 6px; font-weight: 600; }
 .tag .t2 { margin-top: 12px; padding-top: 10px; border-top: 2px dashed rgba(34, 29, 61, .4); font-weight: 700; }
 .legal { margin-top: 18px; max-width: 30em; font-size: 15px; color: var(--ink-2); }
-.msgs .max { flex-basis: 100%; margin-top: 4px; font-size: 16px; color: rgba(255, 255, 255, .88); }
-.msgs .max a { color: #fff; font-weight: 700; }
 .method-in { display: grid; gap: 48px; align-items: center; }
 .method-txt .sub { max-width: 34em; }
 .ways { list-style: none; margin: 28px 0 0; padding: 0; counter-reset: w; max-width: 36em; }
@@ -272,11 +270,23 @@ h1 .l2 { display: block; color: var(--tomato); }
 .hello { margin-top: 0; padding: 56px 22px 40px; background: var(--blue); color: #fff; border: 2.5px solid var(--ink); border-radius: 30px; box-shadow: 6px 6px 0 var(--ink); position: relative; overflow: hidden; }
 .hello h2 { position: relative; }
 .hello p { position: relative; margin-top: 12px; font-size: 18.5px; color: rgba(255, 255, 255, .88); max-width: 26em; }
-.msgs { position: relative; margin-top: 26px; display: grid; gap: 14px; }
-.msgs a { min-height: 60px; font-size: 18px; }
-.msgs .tg { background: #2AABEE; color: #fff; }
-.msgs .wa { background: #1FAF5A; color: #fff; }
-.msgs .vk { background: #fff; color: #0077FF; }
+.msgs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 14px; }
+.msgs a { padding: 10px 0; font-weight: 700; text-underline-offset: 4px; }
+.hello .max { font-size: 16px; margin-top: 0; }
+.booking { position: relative; min-width: 0; margin-top: 32px; border: 2.5px solid var(--ink); border-radius: 22px; background: var(--cream); color: var(--ink); box-shadow: 5px 5px var(--ink); padding: clamp(16px, 3vw, 32px); }
+.booking::before { content: ''; position: absolute; width: 92px; height: 24px; left: calc(50% - 46px); top: -11px; transform: rotate(-4deg); background: repeating-linear-gradient(120deg, #ffc12e 0 9px, #ffdb79 9px 16px); }
+.booking label { display: block; font-size: 16px; font-weight: 700; }
+.booking select { display: block; width: 100%; min-height: 48px; margin: 5px 0 14px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 11px; background: white; font: 500 16px var(--sans); color: var(--ink); }
+.booking .callback { display: flex; gap: 9px; align-items: center; cursor: pointer; min-height: 44px; margin-top: -6px; font-weight: 500; }
+.callback input { flex-shrink: 0; margin: 0; width: 20px; height: 20px; accent-color: var(--blue-d); }
+.booking .btn { width: 100%; padding: 10px; background: var(--sun); margin-top: 10px; gap: 10px; }
+.booking :focus-visible { outline: 3px solid var(--blue-d); outline-offset: 3px; }
+.booking p { font: 400 15px/1.4 var(--sans); color: var(--ink-2); margin: 15px auto 0; }
+.booking details { margin-top: 10px; font-size: 15px; }
+.booking summary { cursor: pointer; color: var(--blue-d); font-weight: 600; }
+.booking .draft { color: var(--ink); user-select: all; -webkit-user-select: all; }
+.booking .copy { padding: 8px 0; border: none; background: none; color: var(--blue-d); font: 700 15px var(--sans); cursor: pointer; }
+@media (max-width: 420px) { .hello { padding: 32px 13px 0; } .booking { padding: 22px 12px 16px; } .booking .btn { font-size: 16px; } }
 .hello { padding-bottom: 130px; }
 .hl { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 2px; }
 .hl button { border: 0; background: none; padding: 0 2px; cursor: pointer; font: 600 clamp(64px, 19vw, 96px)/.8 'Toy', sans-serif; color: var(--c); text-shadow: 0 1px 0 var(--d), 0 2px 0 var(--d), 0 3px 0 var(--d), 0 4px 0 var(--d), 0 5px 0 var(--d), 0 9px 12px rgba(0, 0, 0, .3); -webkit-tap-highlight-color: transparent; }
@@ -343,7 +353,11 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .snaps { grid-template-columns: repeat(4, 200px); gap: 30px; }
   .snaps-t { margin-top: 56px; }
   .hello { padding: 70px 64px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 56px; align-items: center; }
-  .msgs { margin-top: 0; }
+  .booking { margin-top: 0; grid-column: 2; grid-row: 1 / 3; }
+  .intro { align-self: end; }
+  .alternatives { align-self: start; }
+  .hello:has(.booking[hidden]) .alternatives { grid-column: 2; }
+  .hello h2 { font-size: clamp(44px, 5vw, 60px); }
   .method-in { grid-template-columns: minmax(0, 1fr) 380px; gap: 80px; }
   .hello { padding-bottom: 150px; }
   .hl { justify-content: flex-start; left: 64px; bottom: 26px; }
@@ -568,12 +582,46 @@ body { background-color: #FAF7F2; background-image: linear-gradient(rgba(80, 60,
 <section class="sec contact" id="contact">
   <div class="wrap">
     <div class="hello">
-      <div>
-        <h2>Записаться на&nbsp;пробное занятие</h2>
-        <p>Напишите, кто будет учиться и&nbsp;что сейчас получается с&nbsp;английским. Подберём удобное время.</p>
+      <div class="intro">
+        <h2 id="booking-title">Записаться на&nbsp;пробное занятие</h2>
+        <p>Первый урок длится 60&nbsp;минут и&nbsp;проходит бесплатно. Время подберём в&nbsp;чате.</p>
+      </div>
+      <form class="booking" aria-labelledby="booking-title" action="https://t.me/world_on" target="_blank" rel="noopener noreferrer" hidden>
+        <label for="student">Для кого урок?</label>
+        <select id="student">
+          <option value="записаться">Для себя</option>
+          <option value="записать ребёнка">Для ребёнка</option>
+        </select>
+        <label for="english-goal">Какая у вас цель?</label>
+        <select id="english-goal">
+          <option value="">Пока не знаю</option>
+          <option>Начать с нуля</option>
+          <option>Больше говорить</option>
+          <option>Подтянуть оценки</option>
+          <option>Разобраться в грамматике</option>
+        </select>
+        <label for="lesson-time">Когда удобнее?</label>
+        <select id="lesson-time">
+          <option value="">Договоримся в чате</option>
+          <option>Утром</option><option>Днём</option><option>Вечером</option><option>В выходные</option>
+        </select>
+        <label class="callback"><input type="checkbox" id="callback">Перезвоните мне</label>
+        <button class="btn" type="submit" aria-describedby="booking-help">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 2 10.5q-2 1 0 1.7L7.6 14 18 7 9.7 15.1l7.2 5.2q1.6 1.1 2-.8L22.5 4Q23 2.3 21 3Z"/></svg>
+          Открыть Telegram
+        </button>
+        <p id="booking-help" aria-live="polite">В чате со мной появится готовый текст. Нажмите «Отправить», и я вам отвечу.</p>
+        <details>
+          <summary>Посмотреть текст сообщения</summary>
+          <p class="draft"></p>
+          <button type="button" class="copy" aria-live="polite" hidden>Скопировать текст</button>
+        </details>
+      </form>
+      <div class="alternatives">
+        <div class="msgs"><a href="https://t.me/world_on" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79237888824" target="_blank" rel="noopener">WhatsApp</a><a href="https://vk.com/id21353018" target="_blank" rel="noopener">ВКонтакте</a></div>
+        <p class="max">В&nbsp;MAX: <a href="tel:+79237888824">+7&nbsp;923&nbsp;788‑88‑24</a></p>
         <p class="where"><b>Занятия онлайн в&nbsp;Зуме</b>, из&nbsp;любого города, ежедневно с&nbsp;10:00 до&nbsp;20:00 по&nbsp;записи. Юридический адрес в&nbsp;Новосибирске: ул.&nbsp;Немировича‑Данченко, 148/1, офис&nbsp;318.</p>
       </div>
-      <div class="msgs"><a class="btn tg" href="https://t.me/world_on" target="_blank" rel="noopener">Telegram</a><a class="btn wa" href="https://wa.me/79237888824" target="_blank" rel="noopener">WhatsApp</a><a class="btn vk" href="https://vk.com/id21353018" target="_blank" rel="noopener">ВКонтакте</a><p class="max">В&nbsp;MAX: <a href="tel:+79237888824">+7&nbsp;923&nbsp;788‑88‑24</a></p></div>
       <div class="hl" aria-label="Hello"><button type="button" style="--c:#FF5A36;--d:#C93A1B">H</button><button type="button" style="--c:#FFC12E;--d:#D99400">E</button><button type="button" style="--c:#1DB972;--d:#0F8A51">L</button><button type="button" style="--c:#FF78AE;--d:#D24F86">L</button><button type="button" style="--c:#FFFBF3;--d:#B9B2D6">O</button></div>
     </div>
   </div>
@@ -584,6 +632,7 @@ body { background-color: #FAF7F2; background-image: linear-gradient(rgba(80, 60,
 <script src="toys.js"></script>
 <script src="gallery.js"></script>
 <script src="method.js"></script>
+<script src="booking.js"></script>
 <script>
 document.querySelector('[data-tabs]').addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
@@ -603,7 +652,7 @@ document.querySelector('.notes-more button').addEventListener('click', function 
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href]'); if (!a || !window.ym) return;
   var h = a.getAttribute('href'), g = /t\.me\//.test(h) ? 'click_telegram' : /wa\.me\//.test(h) ? 'click_whatsapp' : /vk\.com\//.test(h) ? 'click_vk' : /^tel:/.test(h) ? 'click_phone' : '';
-  if (g) { ym(114763205, 'reachGoal', g); ym(114763205, 'reachGoal', 'click_contact'); ym(114763205, 'reachGoal', 'lead'); }
+  if (g) { ym(114763205, 'reachGoal', g); ym(114763205, 'reachGoal', 'click_contact'); }
 });
 </script>
 </body>
